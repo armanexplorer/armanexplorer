@@ -3,7 +3,7 @@ kramdown:
   input: GFM
   hard_wrap: false
 
-title: Senior Software Engineer | Open to Relocation
+title: Engineering Manager | Open to Relocation
 description: 6+ years building scalable web platforms with Python, Django, and cloud technologies.
 
 remote_theme: pages-themes/cayman@v0.2.0

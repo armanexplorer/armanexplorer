@@ -1,6 +1,6 @@
 # Arman Mazloumzadeh
 
-**Senior Software Engineer \| Senior Python Backend Engineer \| AI Delivery Expert**
+**Engineering Manager at Partnerz \| Python & Django \| Agentic Coding**
 
 🌍 Remote, UAE \| 📧 <armanexplorer@gmail.com> \| 🔗 [LinkedIn](https://linkedin.com/in/armanexplorer) \| 💬 [Telegram](https://t.me/armanexplorer) \| 🐙 [GitHub](https://github.com/armanexplorer)
 
@@ -8,7 +8,7 @@
 
 ## 👋 About Me
 
-I'm a Senior Python Backend Engineer with 6+ years of experience architecting scalable, production-ready APIs and AI-assisted workflows. I specialize in microservices, async processing, and cloud-native deployments across AWS and GCP. I have a proven track record of owning features end-to-end—from architectural design to automated rollout—using modern AI-assisted tools like **Claude Code** and **Cursor** to accelerate delivery while preserving rigorous code quality and review standards.
+I'm an Engineering Manager at Partnerz with 6+ years in backend engineering. I help the team use agentic coding to shorten the time from idea to release while keeping testing and code review rigorous. My technical background is in Python, Django, and building and operating backend services in the cloud.
 
 ---
 
@@ -70,8 +70,13 @@ I'm a Senior Python Backend Engineer with 6+ years of experience architecting sc
 
 ## 🏆 Experience
 
-### **Senior Software Engineer — Shopify Apps**
-*Partnerz — Remote (UAE)* \| **Dec 2024 – Present**
+### **Engineering Manager**
+*Partnerz, Remote (UAE)* \| **Current role**
+
+- Help the team use coding agents across product refinement, implementation, and testing to shorten turnaround times while maintaining code quality.
+
+### **Senior Software Engineer, Shopify Apps**
+*Partnerz, Remote (UAE)* \| **Joined Dec 2024**
 
 - Spearheaded end-to-end development of Subscription Box features, adding **$5,000+ to MRR**.
 - Optimized CI/CD pipelines to reduce Pytest runtime by **25%**, saving the engineering team 8 hours monthly.
