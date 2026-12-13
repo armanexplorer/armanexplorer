@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A Release Checklist for Coding Agents | Arman Mazloumzadeh</title>
+  <meta name="description" content="A practical release checklist for coding agents: define acceptance criteria, inspect the diff, and verify a Django webhook change before shipping.">
+  <link rel="canonical" href="https://armanexplorer.com/writing/coding-agent-release-checklist/">
+  <meta property="og:type" content="article"><meta property="og:title" content="A Release Checklist for Coding Agents">
+  <meta property="og:description" content="A practical example of scoping, testing, and reviewing an agent’s Django change.">
+  <meta property="og:url" content="https://armanexplorer.com/writing/coding-agent-release-checklist/">
+  <link rel="icon" href="/assets/portfolio-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/portfolio.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A release checklist for coding agents","author":{"@type":"Person","name":"Arman Mazloumzadeh","url":"https://armanexplorer.com/"},"mainEntityOfPage":"https://armanexplorer.com/writing/coding-agent-release-checklist/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head"><div class="wrap head-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">AM</span><span>Arman Mazloumzadeh</span></a>
+    <nav aria-label="Main navigation"><a href="/#approach">Approach</a><a href="/#work">Work</a><a href="/#writing">Writing</a><a href="/#contact">Contact</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <article class="essay">
+      <header><p class="eyebrow">Engineering notes / Coding agents</p><h1>A release checklist for coding agents</h1>
+      <p class="lead">Give the agent a problem it can solve and give the reviewer evidence they can check.</p><p class="byline">Arman Mazloumzadeh · Engineering Manager at Partnerz</p></header>
+      <div class="essay-body">
+        <p>Suppose a Django service handles repeated deliveries of the same webhook. The goal: retries are safe, and each event creates at most one downstream job. Write that outcome down before asking an agent to change anything.</p>
+        <h2>1. Agree on the boundary</h2>
+        <p>Limit the work to the handler, the code that records processed events, and the relevant tests. Do not change the event schema or add a dependency without discussion. Define what the tests must demonstrate: a valid first delivery creates one job, a duplicate creates none, and an invalid event is handled as before.</p>
+        <h2>2. Let the agent choose how to implement it</h2>
+        <p>Ask the agent to inspect the existing retry and transaction behavior before editing. It can decide how to use the patterns already in the codebase. Have it report what it changed and identify any assumption the tests do not cover.</p>
+        <h2>3. Review the failure paths</h2>
+        <p>Start with the acceptance tests and the diff. For this example, check concurrent deliveries as well as sequential retries. Check what happens if the event is recorded but queuing fails. If the database write and the queue publish cannot share a transaction, consider a transactional outbox and an idempotent worker rather than assuming the webhook handler alone can guarantee exactly-once processing.</p>
+        <h2>4. Make the release decision explicit</h2>
+        <p>Record the tests that ran, what they proved, and any known gaps. A reviewer should be able to decide whether the result is ready without reading the agent’s entire conversation. If the change needs a migration or affects queued work, review rollout and rollback together.</p>
+        <p class="essay-aside">The part worth standardizing is the handoff: expected behavior, evidence, and a person accountable for the release. The agent can still choose how to get there.</p>
+      </div>
+      <div class="actions"><a class="button secondary" href="/#writing">Back to writing</a></div>
+    </article>
+  </main>
+  <footer class="wrap site-foot"><span>Arman Mazloumzadeh</span><a href="/#contact">Get in touch ↗</a></footer>
+</body>
+</html>
