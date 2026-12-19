@@ -10,6 +10,15 @@
   <meta property="og:url" content="https://armanexplorer.com/writing/coding-agent-release-checklist/">
   <link rel="icon" href="/assets/portfolio-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/portfolio.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A release checklist for coding agents","author":{"@type":"Person","name":"Arman Mazloumzadeh","url":"https://armanexplorer.com/"},"mainEntityOfPage":"https://armanexplorer.com/writing/coding-agent-release-checklist/"}</script>
+  <style>
+    .webhook-checks{width:100%;margin:18px 0;border-collapse:collapse;table-layout:fixed;font-size:.93rem;line-height:1.5}
+    .webhook-checks caption{text-align:left;font-weight:700;color:var(--moss);margin-bottom:7px}
+    .webhook-checks th,.webhook-checks td{border:1px solid var(--line);padding:clamp(7px,1.6vw,12px);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+    .webhook-checks thead th{background:var(--pale)}
+    .webhook-checks th:first-child{width:35%}
+    .webhook-checks td{color:var(--muted)}
+    .essay-body code{overflow-wrap:anywhere}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +37,18 @@
         <h2>2. Let the agent choose how to implement it</h2>
         <p>Ask the agent to inspect the existing retry and transaction behavior before editing. It can decide how to use the patterns already in the codebase. Have it report what it changed and identify any assumption the tests do not cover.</p>
         <h2>3. Review the failure paths</h2>
-        <p>Start with the acceptance tests and the diff. For this example, check concurrent deliveries as well as sequential retries. Check what happens if the event is recorded but queuing fails. If the database write and the queue publish cannot share a transaction, consider a transactional outbox and an idempotent worker rather than assuming the webhook handler alone can guarantee exactly-once processing.</p>
+        <p>Start with the acceptance tests and the diff. Ask the agent to point to evidence for each of these cases:</p>
+        <table class="webhook-checks">
+          <caption>What to verify in the Django webhook change</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">What the reviewer should verify</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">First valid delivery</th><td>One downstream job is created.</td></tr>
+            <tr><th scope="row">Same event, retried</th><td>No additional job is created.</td></tr>
+            <tr><th scope="row">Same event, delivered concurrently</th><td>Exactly one job is created, even when both requests reach the handler before either finishes.</td></tr>
+            <tr><th scope="row">Crash after commit, before queue publish</th><td>The work can still be recovered. A retry must not silently skip it just because the event was recorded.</td></tr>
+          </tbody>
+        </table>
+        <p>Passing the duplicate tests doesn’t tell you whether a job can be lost. Django’s <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit"><code>transaction.on_commit()</code> docs</a> explain that the callback runs after a successful commit and is not part of that transaction. If losing a job is unacceptable, consider recording the work in a transactional outbox and making the worker idempotent.</p>
         <h2>4. Make the release decision explicit</h2>
         <p>Record the tests that ran, what they proved, and any known gaps. A reviewer should be able to decide whether the result is ready without reading the agent’s entire conversation. If the change needs a migration or affects queued work, review rollout and rollback together.</p>
         <p class="essay-aside">The part worth standardizing is the handoff: expected behavior, evidence, and a person accountable for the release. The agent can still choose how to get there.</p>
